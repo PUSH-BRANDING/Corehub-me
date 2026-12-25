@@ -1,6 +1,6 @@
 const BRAND_NAME = 'CoreHub ME';
-const BRAND_ACCENT = '#100D0D';
-const BRAND_GOLD = '#C6A477';
+const BRAND_BLACK = '#000000';
+const BRAND_RED = '#BF1B2C';
 
 const esc = (value) =>
   String(value ?? '').replace(/[&<>"]/g, (c) => ({
@@ -31,18 +31,18 @@ function buildEmailHtml(fields, submittedAt) {
     .map(
       ([label, val]) => `
         <tr>
-          <td style="padding:10px 12px;border:1px solid #D6CFC7;background:#EDE9E3;font-weight:600;color:#100D0D;width:160px;vertical-align:top;">${esc(label)}</td>
-          <td style="padding:10px 12px;border:1px solid #D6CFC7;color:#100D0D;white-space:pre-wrap;">${esc(val)}</td>
+          <td style="padding:10px 12px;border:1px solid #E5E5E5;background:#F3F3F3;font-weight:600;color:#000000;width:160px;vertical-align:top;">${esc(label)}</td>
+          <td style="padding:10px 12px;border:1px solid #E5E5E5;color:#000000;white-space:pre-wrap;">${esc(val)}</td>
         </tr>`
     )
     .join('');
 
   return `
-    <div style="font-family:Inter,Arial,sans-serif;max-width:640px;margin:0 auto;color:#100D0D;">
-      <div style="background:${BRAND_ACCENT};border-bottom:3px solid ${BRAND_GOLD};color:#B8B1AD;padding:20px 24px;">
-        <h2 style="margin:0;font-size:20px;font-weight:600;letter-spacing:0.04em;color:#F5F1EB;">${BRAND_NAME} — New Website Enquiry</h2>
+    <div style="font-family:'Plus Jakarta Sans',Arial,sans-serif;max-width:640px;margin:0 auto;color:#000000;">
+      <div style="background:${BRAND_BLACK};border-bottom:3px solid ${BRAND_RED};color:#F3F3F3;padding:20px 24px;">
+        <h2 style="margin:0;font-size:20px;font-weight:600;letter-spacing:0.04em;color:#FFFFFF;">${BRAND_NAME} — New Website Enquiry</h2>
       </div>
-      <div style="padding:24px;border:1px solid #D6CFC7;border-top:none;background:#ffffff;">
+      <div style="padding:24px;border:1px solid #E5E5E5;border-top:none;background:#FFFFFF;">
         <table style="width:100%;border-collapse:collapse;font-size:14px;">
           ${rows}
         </table>
@@ -51,26 +51,26 @@ function buildEmailHtml(fields, submittedAt) {
   `;
 }
 
-const isPlaceholder = (v) => !v || /^your_/i.test(String(v).trim());
+const cleanEnv = (v) => String(v ?? '').trim();
+const isPlaceholder = (v) => !cleanEnv(v) || /^your_/i.test(cleanEnv(v));
 
 async function getGraphToken(env) {
-  const { MICROSOFT_CLIENT_ID, MICROSOFT_TENANT_ID, MICROSOFT_CLIENT_SECRET } = env;
-  if (
-    isPlaceholder(MICROSOFT_CLIENT_ID) ||
-    isPlaceholder(MICROSOFT_TENANT_ID) ||
-    isPlaceholder(MICROSOFT_CLIENT_SECRET)
-  ) {
+  const clientId = cleanEnv(env.MICROSOFT_CLIENT_ID);
+  const tenantId = cleanEnv(env.MICROSOFT_TENANT_ID);
+  const clientSecret = cleanEnv(env.MICROSOFT_CLIENT_SECRET);
+
+  if (isPlaceholder(clientId) || isPlaceholder(tenantId) || isPlaceholder(clientSecret)) {
     throw new Error('Microsoft Azure credentials (MICROSOFT_CLIENT_ID, MICROSOFT_TENANT_ID, MICROSOFT_CLIENT_SECRET) are missing or still set to placeholder values');
   }
 
   const tokenRes = await fetch(
-    `https://login.microsoftonline.com/${encodeURIComponent(MICROSOFT_TENANT_ID)}/oauth2/v2.0/token`,
+    `https://login.microsoftonline.com/${encodeURIComponent(tenantId)}/oauth2/v2.0/token`,
     {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams({
-        client_id: MICROSOFT_CLIENT_ID,
-        client_secret: MICROSOFT_CLIENT_SECRET,
+        client_id: clientId,
+        client_secret: clientSecret,
         scope: 'https://graph.microsoft.com/.default',
         grant_type: 'client_credentials',
       }),
@@ -135,12 +135,12 @@ export async function onRequestPost({ request, env }) {
     return json({ error: `Missing required fields: ${missing.join(', ')}` }, 400);
   }
 
-  const senderEmail = env.MICROSOFT_SENDER_EMAIL;
-  if (!senderEmail) {
+  const senderEmail = cleanEnv(env.MICROSOFT_SENDER_EMAIL);
+  if (isPlaceholder(senderEmail)) {
     return json({ error: 'MICROSOFT_SENDER_EMAIL is not configured' }, 500);
   }
 
-  const submittedAt = new Date().toLocaleString();
+  const submittedAt = new Date().toLocaleString('en-GB', { timeZone: 'Asia/Dubai' }) + ' GST';
 
   try {
     const token = await getGraphToken(env);
@@ -177,12 +177,16 @@ export async function onRequestPost({ request, env }) {
     );
 
     // Step B: Append Row to OneDrive Excel Sheet (Table1)
-    if (env.MICROSOFT_EXCEL_USER_ID && env.MICROSOFT_EXCEL_FILE_PATH) {
+    let excelSaved = false;
+    const excelUserId = cleanEnv(env.MICROSOFT_EXCEL_USER_ID);
+    const excelFilePath = cleanEnv(env.MICROSOFT_EXCEL_FILE_PATH);
+
+    if (excelUserId && excelFilePath) {
       try {
-        const cleanPath = String(env.MICROSOFT_EXCEL_FILE_PATH).replace(/^\/+/, '');
+        const cleanPath = excelFilePath.replace(/^\/+/, '');
         const encodedPath = cleanPath.split('/').map(encodeURIComponent).join('/');
         const fileInfo = await graphFetch(
-          `https://graph.microsoft.com/v1.0/users/${encodeURIComponent(env.MICROSOFT_EXCEL_USER_ID)}/drive/root:/${encodedPath}`,
+          `https://graph.microsoft.com/v1.0/users/${encodeURIComponent(excelUserId)}/drive/root:/${encodedPath}`,
           token
         );
 
@@ -209,12 +213,13 @@ export async function onRequestPost({ request, env }) {
             }),
           }
         );
+        excelSaved = true;
       } catch (excelError) {
         console.warn('Warning: Email sent, but failed to append row to OneDrive Excel:', excelError.message || excelError);
       }
     }
 
-    return json({ success: 'Message sent successfully' }, 200);
+    return json({ success: 'Message sent successfully', excelSaved }, 200);
   } catch (err) {
     console.error('Contact submission failed:', err?.message || err);
     return json(

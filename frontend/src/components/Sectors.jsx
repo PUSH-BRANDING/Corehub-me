@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { useLang } from '../i18n'
 import { fadeInUp } from '../utils/motion'
-import riyadhImg from '../assets/markets/riyadh.jpg'
-import jeddahImg from '../assets/markets/jeddah.jpg'
-import dubaiImg from '../assets/markets/dubai.jpg'
-import abudhabiImg from '../assets/markets/abudhabi.jpg'
+import riyadhImg from '../assets/markets/Riyadh.png'
+import jeddahImg from '../assets/markets/Jeddah.png'
+import dubaiImg from '../assets/markets/Dubai.png'
+import abudhabiImg from '../assets/markets/Abu Dhabi.png'
 
 const CITY_IMAGES = [riyadhImg, jeddahImg, dubaiImg, abudhabiImg]
 
@@ -48,7 +48,6 @@ function CityShowcase({ city, country, alt, detail, src, isAr, keyhole }) {
         <div className="wrap">
           <div className="max-w-2xl">
             <motion.div {...fadeInUp(0, prefersReducedMotion)}>
-              <span aria-hidden="true" className="red-bar mb-3 block" />
               <p className={`block text-xs font-semibold text-light ${isAr ? '' : 'uppercase tracking-[0.2em]'}`}>
                 {country}
               </p>
@@ -117,7 +116,6 @@ export default function Sectors() {
     <section id="markets" className="relative z-10 overflow-x-clip bg-ink text-white">
       <div className="wrap py-20 md:py-28">
         <motion.div {...fadeInUp(0, prefersReducedMotion)} className="mb-4">
-          <span aria-hidden="true" className="red-bar mb-3 block" />
           <p className={`text-xs font-semibold text-light ${isAr ? '' : 'uppercase tracking-[0.16em]'}`}>
             {t.nav.items[3][0]}
           </p>

@@ -26,7 +26,6 @@ export default function Home() {
           </motion.div>
           <div>
             <motion.div {...fadeInUp(0, prefersReducedMotion)} className="mb-4">
-              <span aria-hidden="true" className="red-bar mb-3 block" />
               <p className={`text-xs font-semibold text-crimson ${isAr ? '' : 'uppercase tracking-[0.16em]'}`}>
                 {t.nav.items[0][0]}
               </p>
@@ -54,7 +53,6 @@ export default function Home() {
       <section id="services" className="relative z-10 overflow-x-clip bg-ink py-24 text-white md:py-32">
         <div className="wrap">
           <motion.div {...fadeInUp(0, prefersReducedMotion)} className="mb-4">
-            <span aria-hidden="true" className="red-bar mb-3 block" />
             <p className={`text-xs font-semibold text-light ${isAr ? '' : 'uppercase tracking-[0.16em]'}`}>
               {t.nav.items[1][0]}
             </p>
@@ -105,11 +103,10 @@ export default function Home() {
       </section>
 
       <section id="brands" className="relative z-10 overflow-x-clip bg-white pt-24 text-ink md:pt-32">
-        <div className="wrap pb-14">
+        <div className="wrap pb-10">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <motion.div {...fadeInUp(0, prefersReducedMotion)} className="mb-4">
-                <span aria-hidden="true" className="red-bar mb-3 block" />
                 <p className={`text-xs font-semibold text-crimson ${isAr ? '' : 'uppercase tracking-[0.16em]'}`}>
                   {t.nav.items[2][0]}
                 </p>

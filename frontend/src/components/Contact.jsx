@@ -43,7 +43,6 @@ export default function Contact() {
       <div className="wrap grid items-start gap-12 lg:grid-cols-[1fr_1.4fr]">
         <div>
           <motion.div {...fadeInUp(0, prefersReducedMotion)} className="mb-4">
-            <span aria-hidden="true" className="red-bar mb-3 block" />
             <p className={`text-xs font-semibold text-crimson ${isAr ? '' : 'uppercase tracking-[0.2em]'}`}>{c.eyebrow}</p>
           </motion.div>
           <motion.h2 {...fadeInUp(0.08, prefersReducedMotion)} className="text-4xl text-ink md:text-5xl">{c.title}</motion.h2>

@@ -11,7 +11,6 @@ export default function Philosophy() {
       <div className="wrap grid gap-12 md:grid-cols-2">
         <div>
           <motion.div {...fadeInUp(0, prefersReducedMotion)} className="mb-4">
-            <span aria-hidden="true" className="red-bar mb-3 block" />
             <p className={`text-xs font-semibold text-crimson ${isAr ? '' : 'uppercase tracking-[0.16em]'}`}>
               {t.nav.items[4][0]}
             </p>

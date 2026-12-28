@@ -12,7 +12,6 @@ export default function Process() {
       <div className="wrap grid items-center gap-12 md:grid-cols-2">
         <div>
           <motion.div {...fadeInUp(0, prefersReducedMotion)} className="mb-4">
-            <span aria-hidden="true" className="red-bar mb-3 block" />
             <p className={`text-xs font-semibold text-crimson ${isAr ? '' : 'uppercase tracking-[0.16em]'}`}>
               {t.process.eyebrow}
             </p>

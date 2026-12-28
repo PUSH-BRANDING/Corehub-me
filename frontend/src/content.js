@@ -33,10 +33,12 @@ export const copy = {
     },
     hero: {
       eyebrow: 'Brand representation, GCC & Middle East',
-      lines: ['Connecting', 'international', 'premium brands', 'with the Middle East.'],
+      lines: ['Connecting international', 'premium brands with', 'the Middle East.'],
       lead: 'CoreHub ME helps international manufacturers establish their presence, build distribution and reach the architects, designers, developers and hospitality operators shaping the region.',
       primaryCta: 'Partner With Us',
       secondaryCta: 'Explore Our Brands',
+      stripLabel: 'Active Markets',
+      stripItems: ['UAE', 'Saudi Arabia', 'Qatar', 'Kuwait', 'Bahrain', 'Oman'],
       imageAlt:
         'Warm architectural hospitality interior with arched colonnade, custom furniture and ambient lighting',
       middleEastAlt:
@@ -299,10 +301,12 @@ export const copy = {
     },
     hero: {
       eyebrow: 'تمثيل العلامات التجارية، الخليج والشرق الأوسط',
-      lines: ['نربط', 'العلامات التجارية', 'العالمية الفاخرة', 'بالشرق الأوسط.'],
+      lines: ['نربط العلامات التجارية', 'العالمية الفاخرة', 'بالشرق الأوسط.'],
       lead: 'تساعد كورهاب الشرق الأوسط الشركات المصنّعة العالمية على تأسيس حضورها وبناء شبكات التوزيع والوصول إلى المعماريين والمصممين والمطورين ومشغّلي الضيافة الذين يصنعون مستقبل المنطقة.',
       primaryCta: 'كن شريكاً معنا',
       secondaryCta: 'استكشف علاماتنا',
+      stripLabel: 'الأسواق النشطة',
+      stripItems: ['الإمارات', 'السعودية', 'قطر', 'الكويت', 'البحرين', 'عُمان'],
       imageAlt:
         'تصميم داخلي معماري دافئ لردهة ضيافة بأقواس معمارية وأثاث مصمم وإضاءة محيطية',
       middleEastAlt:

@@ -48,7 +48,7 @@ function CityShowcase({ city, country, alt, detail, src, isAr, keyhole }) {
         <div className="wrap">
           <div className="max-w-2xl">
             <motion.div {...fadeInUp(0, prefersReducedMotion)}>
-              <p className={`block text-xs font-semibold text-light ${isAr ? '' : 'uppercase tracking-[0.2em]'}`}>
+              <p className={`block text-xs font-semibold text-crimson ${isAr ? '' : 'uppercase tracking-[0.2em]'}`}>
                 {country}
               </p>
             </motion.div>

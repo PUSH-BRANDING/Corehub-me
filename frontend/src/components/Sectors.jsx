@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { useLang } from '../i18n'
 import { fadeInUp } from '../utils/motion'
-import riyadhImg from '../assets/markets/Riyadh.png'
-import jeddahImg from '../assets/markets/Jeddah.png'
-import dubaiImg from '../assets/markets/Dubai.png'
-import abudhabiImg from '../assets/markets/Abu Dhabi.png'
+import riyadhImg from '../assets/markets/Riyadh.jpg'
+import jeddahImg from '../assets/markets/Jeddah.jpg'
+import dubaiImg from '../assets/markets/Dubai.jpg'
+import abudhabiImg from '../assets/markets/Abu Dhabi.jpg'
 
 const CITY_IMAGES = [riyadhImg, jeddahImg, dubaiImg, abudhabiImg]
 

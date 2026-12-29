@@ -95,9 +95,33 @@ export const copy = {
       enquireCta: 'Enquire About a Brand',
       placeholderImage: 'BRAND IMAGE / LOGO',
       items: Array.from({ length: 3 }, () => ['[Brand name]', '[Country] · [Category]']),
+      cards: [
+        {
+          title: 'Architectural Lighting',
+          subtitle: '[Brand name] · [Country]',
+          description:
+            'Precision European luminaires, architectural downlights and bespoke statement fixtures specified across luxury projects.',
+          tags: ['Luminaires', 'Controls', 'Hospitality'],
+        },
+        {
+          title: 'Designer Furniture',
+          subtitle: '[Brand name] · [Country]',
+          description:
+            'Crafted contract seating, sculpted lounge collections and custom upholstery built for flagship interiors and residences.',
+          tags: ['Seating', 'Bespoke', 'Contract'],
+        },
+        {
+          title: 'Architectural Surfaces',
+          subtitle: '[Brand name] · [Country]',
+          description:
+            'Natural stone, artisanal wall coverings and engineered timber systems selected for high-specification developments.',
+          tags: ['Stone', 'Timber', 'Finishes'],
+        },
+      ],
       moreTitle: 'More brands joining soon',
       moreBody:
         'Our portfolio is growing. Are you a manufacturer looking for regional representation?',
+      moreTags: ['Representation', 'Distribution', 'GCC'],
       moreCta: 'Partner With Us',
       showcase: [
         ['Architectural Lighting', 'Europe · Luminaires'],
@@ -363,8 +387,32 @@ export const copy = {
       enquireCta: 'استفسر عن علامة تجارية',
       placeholderImage: 'صورة العلامة التجارية / الشعار',
       items: Array.from({ length: 3 }, () => ['[اسم العلامة التجارية]', '[الدولة] · [الفئة]']),
+      cards: [
+        {
+          title: 'الإضاءة المعمارية',
+          subtitle: '[اسم العلامة التجارية] · [الدولة]',
+          description:
+            'وحدات إضاءة أوروبية دقيقة وحلول إنارة معمارية وثريات مخصصة للمشاريع الفاخرة.',
+          tags: ['وحدات الإضاءة', 'التحكم', 'الضيافة'],
+        },
+        {
+          title: 'الأثاث المصمم',
+          subtitle: '[اسم العلامة التجارية] · [الدولة]',
+          description:
+            'مجموعات جلوس وأثاث تعاقدي وتنجيد مخصص مصمم للواجهات الراقية ومشاريع الضيافة.',
+          tags: ['المقاعد', 'تصميم مخصص', 'المشاريع'],
+        },
+        {
+          title: 'الأسطح المعمارية',
+          subtitle: '[اسم العلامة التجارية] · [الدولة]',
+          description:
+            'الأحجار الطبيعية وتكسيات الجدران الفنية والأنظمة الخشبية المختارة للمشاريع الرائدة.',
+          tags: ['الحجر', 'الخشب', 'التشطيبات'],
+        },
+      ],
       moreTitle: 'المزيد من العلامات قريباً',
       moreBody: 'محفظتنا في نمو مستمر. هل أنتم جهة مصنّعة تبحث عن تمثيل إقليمي؟',
+      moreTags: ['تمثيل العلامات', 'التوزيع', 'دول الخليج'],
       moreCta: 'كن شريكاً معنا',
       showcase: [
         ['الإضاءة المعمارية', 'أوروبا · وحدات الإضاءة'],

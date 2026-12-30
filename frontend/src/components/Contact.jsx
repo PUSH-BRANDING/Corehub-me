@@ -48,7 +48,7 @@ export default function Contact() {
           <motion.h2 {...fadeInUp(0.08, prefersReducedMotion)} className="text-4xl text-ink md:text-5xl">{c.title}</motion.h2>
           <motion.p {...fadeInUp(0.14, prefersReducedMotion)} className="mt-4 max-w-sm text-mute">{c.subtitle}</motion.p>
           <motion.dl {...fadeInUp(0.2, prefersReducedMotion)} className="mt-8 space-y-4">
-            {[[c.labels.phone, contact.phone, true], [c.labels.email, contact.email, true], [c.labels.hours, c.hours, false], [c.labels.office, c.office, false]].map(([k, v, ltr]) => (
+            {[[c.labels.phone, contact.phone, true], [c.labels.email, contact.email, true], [c.labels.hours, c.hours, false]].map(([k, v, ltr]) => (
               <div key={k}><dt className="text-xs font-semibold text-mute">{k}</dt><dd className="mt-0.5 text-ink">{ltr ? <span dir="ltr" className="inline-block">{v}</span> : v}</dd></div>
             ))}
           </motion.dl>

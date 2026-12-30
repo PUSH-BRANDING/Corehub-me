@@ -20,7 +20,7 @@ export const copy = {
       items: [
         ['About Us', 'about'],
         ['Our Services', 'services'],
-        ['Our Brands', 'brands'],
+        ['Categories', 'brands'],
         ['Markets', 'markets'],
         ['Why CoreHub', 'why'],
         ['Partnerships', 'partner'],
@@ -145,23 +145,11 @@ export const copy = {
       ],
     },
     markets: {
-      title: 'Saudi Arabia and the UAE first, the wider GCC next',
+      title: 'UAE, Saudi Arabia and the wider GCC next',
       subtitle:
         'Our initial focus is the region’s two largest design and development markets, with further regional expansion planned.',
       cityImage: 'CITY IMAGE',
       items: [
-        [
-          'Riyadh',
-          'Saudi Arabia',
-          'Riyadh skyline',
-          'Vision 2030 developments, hospitality destinations, and commercial landmarks driving demand for architectural and interior specification.',
-        ],
-        [
-          'Jeddah',
-          'Saudi Arabia',
-          'Jeddah waterfront',
-          'Red Sea coastal resorts, luxury residential towers, and lifestyle projects seeking curated international brands.',
-        ],
         [
           'Dubai',
           'United Arab Emirates',
@@ -173,6 +161,18 @@ export const copy = {
           'United Arab Emirates',
           'Abu Dhabi skyline',
           'Cultural districts, landmark civic developments, and premium hospitality projects requiring dedicated technical and commercial support.',
+        ],
+        [
+          'Riyadh',
+          'Saudi Arabia',
+          'Riyadh skyline',
+          'Vision 2030 developments, hospitality destinations, and commercial landmarks driving demand for architectural and interior specification.',
+        ],
+        [
+          'Jeddah',
+          'Saudi Arabia',
+          'Jeddah waterfront',
+          'Red Sea coastal resorts, luxury residential towers, and lifestyle projects seeking curated international brands.',
         ],
       ],
       workWith: 'We work with:',
@@ -271,7 +271,7 @@ export const copy = {
       exploreLinks: [
         ['About Us', 'about'],
         ['Our Services', 'services'],
-        ['Our Brands', 'brands'],
+        ['Categories', 'brands'],
         ['Markets We Serve', 'markets'],
         ['Partner With Us', 'partner'],
       ],
@@ -279,10 +279,9 @@ export const copy = {
       hoursShort: 'Mon–Fri, 08:00–17:00',
       marketsLabel: 'Markets:',
       widerGcc: 'Wider GCC',
-      copyright: '© 2026 CoreHub ME LLC. All rights reserved.',
+      copyright: '© 2027 CoreHub ME LLC. All rights reserved.',
       privacy: 'Privacy Policy',
       terms: 'Terms of Use',
-      socialPlaceholder: 'LinkedIn · Instagram [links once accounts are live]',
     },
     legal: {
       privacyTitle: 'Privacy Policy',
@@ -312,7 +311,7 @@ export const copy = {
       items: [
         ['من نحن', 'about'],
         ['خدماتنا', 'services'],
-        ['علاماتنا التجارية', 'brands'],
+        ['الفئات', 'brands'],
         ['الأسواق', 'markets'],
         ['لماذا كورهاب', 'why'],
         ['الشراكات', 'partner'],
@@ -436,23 +435,11 @@ export const copy = {
       ],
     },
     markets: {
-      title: 'السعودية والإمارات أولاً، ثم باقي دول الخليج',
+      title: 'الإمارات والسعودية، ثم باقي دول الخليج',
       subtitle:
         'ينصبّ تركيزنا الأولي على أكبر سوقين للتصميم والتطوير العقاري في المنطقة، مع خطط للتوسع الإقليمي المستمر.',
       cityImage: 'صورة المدينة',
       items: [
-        [
-          'الرياض',
-          'المملكة العربية السعودية',
-          'أفق الرياض',
-          'مشاريع رؤية 2030 الكبرى ووجهات الضيافة والمعالم التجارية التي تقود الطلب على المواصفات المعمارية والداخلية الفاخرة.',
-        ],
-        [
-          'جدة',
-          'المملكة العربية السعودية',
-          'واجهة جدة البحرية',
-          'المنتجعات الساحلية على البحر الأحمر والأبراج السكنية الفاخرة ومشاريع أسلوب الحياة الباحثة عن علامات عالمية منتقاة.',
-        ],
         [
           'دبي',
           'الإمارات العربية المتحدة',
@@ -464,6 +451,18 @@ export const copy = {
           'الإمارات العربية المتحدة',
           'أفق أبوظبي',
           'المناطق الثقافية والمشاريع التطويرية الكبرى ومشاريع الضيافة الراقية التي تتطلب دعماً فنياً وتجارياً متخصصاً.',
+        ],
+        [
+          'الرياض',
+          'المملكة العربية السعودية',
+          'أفق الرياض',
+          'مشاريع رؤية 2030 الكبرى ووجهات الضيافة والمعالم التجارية التي تقود الطلب على المواصفات المعمارية والداخلية الفاخرة.',
+        ],
+        [
+          'جدة',
+          'المملكة العربية السعودية',
+          'واجهة جدة البحرية',
+          'المنتجعات الساحلية على البحر الأحمر والأبراج السكنية الفاخرة ومشاريع أسلوب الحياة الباحثة عن علامات عالمية منتقاة.',
         ],
       ],
       workWith: 'نعمل مع:',
@@ -561,7 +560,7 @@ export const copy = {
       exploreLinks: [
         ['من نحن', 'about'],
         ['خدماتنا', 'services'],
-        ['علاماتنا التجارية', 'brands'],
+        ['الفئات', 'brands'],
         ['الأسواق التي نخدمها', 'markets'],
         ['كن شريكاً معنا', 'partner'],
       ],
@@ -569,10 +568,9 @@ export const copy = {
       hoursShort: 'الإثنين–الجمعة، 08:00–17:00',
       marketsLabel: 'الأسواق:',
       widerGcc: 'باقي دول الخليج',
-      copyright: '© 2026 كورهاب الشرق الأوسط ذ.م.م. جميع الحقوق محفوظة.',
+      copyright: '© 2027 كورهاب الشرق الأوسط ذ.م.م. جميع الحقوق محفوظة.',
       privacy: 'سياسة الخصوصية',
       terms: 'شروط الاستخدام',
-      socialPlaceholder: 'لينكدإن · إنستغرام [تُضاف الروابط عند تفعيل الحسابات]',
     },
     legal: {
       privacyTitle: 'سياسة الخصوصية',

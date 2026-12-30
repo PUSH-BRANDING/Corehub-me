@@ -65,12 +65,6 @@ export default function Hero() {
       {/* Main Hero Content */}
       <div className="wrap relative z-10 my-auto py-12 md:py-16">
         <div className="max-w-4xl">
-          <motion.div {...fadeInUp(0.08, prefersReducedMotion)} className="mb-5">
-            <p className={`text-xs font-semibold text-light ${isAr ? '' : 'uppercase tracking-[0.18em]'}`}>
-              {t.hero.eyebrow}
-            </p>
-          </motion.div>
-
           <h1
             className={`text-[2rem] text-white sm:text-4xl md:text-5xl lg:text-[3.5rem] xl:text-[4.1rem] ${
               isAr ? 'font-semibold leading-[1.24]' : 'font-light leading-[1.08]'
@@ -80,7 +74,7 @@ export default function Hero() {
               <motion.span
                 key={line}
                 className="block"
-                {...fadeInUp(0.2 + i * 0.1, prefersReducedMotion)}
+                {...fadeInUp(0.1 + i * 0.1, prefersReducedMotion)}
               >
                 {renderHighlightedLine(line, i === t.hero.lines.length - 1, isAr)}
               </motion.span>

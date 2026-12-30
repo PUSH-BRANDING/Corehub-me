@@ -122,7 +122,6 @@ export default function Footer() {
             <span dir="ltr" className="inline-block">{contact.phone}</span>
             <a dir="ltr" className="inline-block transition-colors hover:text-white" href={'mailto:' + contact.email}>{contact.email}</a>
             <span>{f.hoursShort}</span>
-            <span>{t.contactSection.office}</span>
           </div>
         </motion.div>
 
@@ -146,7 +145,6 @@ export default function Footer() {
           <span className="flex flex-wrap gap-5">
             <Link className="underline transition-colors hover:text-white" to="/privacy">{f.privacy}</Link>
             <Link className="underline transition-colors hover:text-white" to="/terms">{f.terms}</Link>
-            <span>{f.socialPlaceholder}</span>
           </span>
         </motion.div>
       </div>

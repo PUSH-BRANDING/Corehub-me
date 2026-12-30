@@ -101,7 +101,7 @@ function TimelineNode({
               onClick={onCta}
               className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-white underline underline-offset-4 transition-colors hover:text-light"
             >
-              {ctaLabel} →
+              {ctaLabel} {isAr ? '←' : '→'}
             </a>
           )}
         </motion.div>

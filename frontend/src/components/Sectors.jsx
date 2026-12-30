@@ -7,7 +7,7 @@ import jeddahImg from '../assets/markets/Jeddah.jpg'
 import dubaiImg from '../assets/markets/Dubai.jpg'
 import abudhabiImg from '../assets/markets/Abu Dhabi.jpg'
 
-const CITY_IMAGES = [riyadhImg, jeddahImg, dubaiImg, abudhabiImg]
+const CITY_IMAGES = [dubaiImg, abudhabiImg, riyadhImg, jeddahImg]
 
 const INSET_END = 'inset(0% 0% 0% 0%)'
 

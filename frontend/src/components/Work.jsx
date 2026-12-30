@@ -1,9 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
-import { useReducedMotion } from 'framer-motion'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
 import { goTo } from './Navbar'
 import { useLang } from '../i18n'
 import { fadeInUp } from '../utils/motion'
-import { motion } from 'framer-motion'
 import lightingPoster from '../assets/brands/poster-lighting.jpg'
 import furniturePoster from '../assets/brands/poster-furniture.jpg'
 import materialsPoster from '../assets/brands/poster-materials.jpg'
@@ -31,7 +30,7 @@ export default function Work() {
   const tagsRefs = useRef([])
   const spillRefs = useRef([])
   const [roomHeight, setRoomHeight] = useState(0)
-  const [stickyTop, setStickyTop] = useState(76)
+  const [stickyTop, setStickyTop] = useState(72)
 
   const cards = [
     ...t.brands.cards.map((card, i) => ({
@@ -81,8 +80,7 @@ export default function Work() {
   const jumpToCard = (idx) => {
     if (typeof window === 'undefined' || window.innerWidth < 1024 || prefersReducedMotion) return
     const section = sectionRef.current
-    const stage = stageRef.current
-    if (!section || !stage) return
+    if (!section) return
     const padTop = parseFloat(getComputedStyle(section).paddingTop) || 0
     const from = Math.round(window.scrollY + section.getBoundingClientRect().top + padTop - stickyTop)
     const room = Math.round(window.innerHeight * 0.65 * count)
@@ -90,18 +88,7 @@ export default function Work() {
     window.__lenis ? window.__lenis.scrollTo(targetScroll) : window.scrollTo({ top: targetScroll, behavior: 'smooth' })
   }
 
-  useEffect(() => {
-    if (prefersReducedMotion) {
-      setRoomHeight(0)
-      return
-    }
-
-    const desktopMQ = window.matchMedia('(min-width: 1024px)')
-    let geo = null
-    let from = 0
-    let room = 1
-    let rafId = 0
-
+  useLayoutEffect(() => {
     const clearInline = () => {
       for (let i = 0; i < count; i++) {
         const nodes = [
@@ -123,48 +110,22 @@ export default function Work() {
       }
     }
 
-    const measure = () => {
-      const section = sectionRef.current
-      const stage = stageRef.current
-      const row = rowRef.current
-      if (!section || !stage || !row) return
-
-      if (!desktopMQ.matches) {
-        if (geo) clearInline()
-        geo = null
-        setRoomHeight(0)
-        return
-      }
-
+    if (prefersReducedMotion) {
       clearInline()
-      const lefts = colRefs.current.slice(0, count).map((col) => (col ? col.offsetLeft : 0))
-      const stands = colRefs.current.slice(0, count).map((col, i) => {
-        const titleEl = titleRefs.current[i]
-        if (!col || !titleEl) return 0
-        return Math.max(0, col.clientHeight - 24 - titleEl.offsetTop)
-      })
-      const colWidth = colRefs.current[0]?.clientWidth || row.clientWidth * rest
-      geo = { width: row.clientWidth, colWidth, lefts, stands }
-
-      const stageH = stage.offsetHeight
-      const top = stageH > window.innerHeight - 96 ? 76 : Math.max(76, Math.round((window.innerHeight - stageH) / 2))
-      const padTop = parseFloat(getComputedStyle(section).paddingTop) || 0
-      from = Math.round(window.scrollY + section.getBoundingClientRect().top + padTop - top)
-      room = Math.round(window.innerHeight * 0.65 * count)
-      setStickyTop(top)
-      setRoomHeight(room)
-
-      spillRefs.current.slice(0, count).forEach((spill) => {
-        if (spill) spill.style.width = `calc(${((wide - rest) / rest) * 100}% - 18px)`
-      })
-
-      render()
+      setRoomHeight(0)
+      return
     }
+
+    const desktopMQ = window.matchMedia('(min-width: 1024px)')
+    let geo = null
+    let from = 0
+    let room = 1
+    let rafId = 0
 
     const render = () => {
       if (!geo) return
       const tProg = total * clamp((window.scrollY - from) / (room || 1))
-      const rtl = document.documentElement.dir === 'rtl'
+      const rtl = isAr
 
       for (let i = 0; i < count; i++) {
         const col = colRefs.current[i]
@@ -212,18 +173,63 @@ export default function Work() {
       }
     }
 
+    const measure = () => {
+      const section = sectionRef.current
+      const stage = stageRef.current
+      const row = rowRef.current
+      if (!section || !stage || !row) return
+
+      clearInline()
+
+      if (!desktopMQ.matches) {
+        geo = null
+        setRoomHeight(0)
+        return
+      }
+
+      const lefts = colRefs.current.slice(0, count).map((col) => (col ? col.offsetLeft : 0))
+      const stands = colRefs.current.slice(0, count).map((col, i) => {
+        const titleEl = titleRefs.current[i]
+        if (!col || !titleEl) return 0
+        return Math.max(0, col.clientHeight - 24 - titleEl.offsetTop)
+      })
+      const colWidth = colRefs.current[0]?.offsetWidth || row.clientWidth * rest
+      geo = { width: row.clientWidth, colWidth, lefts, stands }
+
+      const stageH = stage.offsetHeight
+      const top = stageH > window.innerHeight - 88 ? 72 : Math.max(72, Math.round((window.innerHeight - stageH) / 2))
+      const padTop = parseFloat(getComputedStyle(section).paddingTop) || 0
+      from = Math.round(window.scrollY + section.getBoundingClientRect().top + padTop - top)
+      room = Math.round(window.innerHeight * 0.65 * count)
+      setStickyTop(top)
+      setRoomHeight(room)
+
+      render()
+    }
+
     const onScroll = () => {
       if (rafId) cancelAnimationFrame(rafId)
       rafId = requestAnimationFrame(render)
     }
 
-    measure()
+    const initRaf = requestAnimationFrame(measure)
+    let ro
+    if (typeof ResizeObserver !== 'undefined' && rowRef.current) {
+      ro = new ResizeObserver(() => measure())
+      ro.observe(rowRef.current)
+    }
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => measure())
+    }
+
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', measure)
     if (desktopMQ.addEventListener) desktopMQ.addEventListener('change', measure)
 
     return () => {
+      cancelAnimationFrame(initRaf)
       if (rafId) cancelAnimationFrame(rafId)
+      if (ro) ro.disconnect()
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', measure)
       if (desktopMQ.removeEventListener) desktopMQ.removeEventListener('change', measure)
@@ -235,7 +241,8 @@ export default function Work() {
     <section
       id="brands"
       ref={sectionRef}
-      className={`relative z-10 bg-white pt-24 pb-24 text-ink md:pt-32 md:pb-28 ${
+      dir={isAr ? 'rtl' : 'ltr'}
+      className={`relative z-10 bg-white pt-20 pb-20 text-ink md:pt-28 md:pb-24 ${
         prefersReducedMotion ? '' : 'brands-section--live'
       }`}
     >
@@ -244,9 +251,9 @@ export default function Work() {
         style={{ top: `${stickyTop}px`, '--brands-top': `${stickyTop}px` }}
         className="wrap brands-stage"
       >
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <motion.div {...fadeInUp(0, prefersReducedMotion)} className="mb-4">
+            <motion.div {...fadeInUp(0, prefersReducedMotion)} className="mb-3">
               <p className={`text-xs font-semibold text-crimson ${isAr ? '' : 'uppercase tracking-[0.16em]'}`}>
                 {t.nav.items[2][0]}
               </p>
@@ -254,7 +261,7 @@ export default function Work() {
             <motion.h2 {...fadeInUp(0.05, prefersReducedMotion)} className="max-w-2xl text-3xl text-ink md:text-5xl">
               {t.brands.title}
             </motion.h2>
-            <motion.p {...fadeInUp(0.1, prefersReducedMotion)} className="mt-4 max-w-lg text-mute">
+            <motion.p {...fadeInUp(0.1, prefersReducedMotion)} className="mt-3 max-w-lg text-mute">
               {t.brands.subtitle}
             </motion.p>
           </div>
@@ -268,10 +275,10 @@ export default function Work() {
           </motion.a>
         </div>
 
-        <div ref={rowRef} className="brands-row">
+        <div ref={rowRef} key={isAr ? 'ar' : 'en'} dir={isAr ? 'rtl' : 'ltr'} className="brands-row">
           {cards.map((card, i) => (
             <article
-              key={`${card.title}-${i}`}
+              key={i}
               ref={(el) => { colRefs.current[i] = el }}
               onClick={() => jumpToCard(i)}
               className="brands-col lg:cursor-pointer"
@@ -292,10 +299,11 @@ export default function Work() {
                   className="h-full w-full object-cover"
                 />
               </figure>
-              <div className="brands-col__body lg:contents">
+              <div className="brands-col__body">
                 <h3
                   ref={(el) => { titleRefs.current[i] = el }}
-                  className="brands-col__title whitespace-nowrap text-xl font-semibold text-ink lg:whitespace-normal"
+                  style={{ transformOrigin: isAr ? '100% 0' : '0 0' }}
+                  className="brands-col__title self-start whitespace-nowrap text-xl font-semibold text-ink lg:whitespace-normal"
                 >
                   {card.title}
                 </h3>
@@ -314,13 +322,13 @@ export default function Work() {
                       }}
                       className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-crimson underline decoration-crimson/50 underline-offset-4 transition-colors hover:text-ink"
                     >
-                      {card.cta} →
+                      {card.cta} {isAr ? '←' : '→'}
                     </a>
                   )}
                 </div>
                 <ul
                   ref={(el) => { tagsRefs.current[i] = el }}
-                  className="mt-auto flex flex-wrap gap-1.5 pt-5"
+                  className="mt-auto flex flex-wrap gap-1.5 pt-4"
                 >
                   {card.tags.map((tag) => (
                     <li
@@ -337,8 +345,24 @@ export default function Work() {
                   ref={(el) => { spillRefs.current[i] = el }}
                   className="brands-spill"
                   aria-hidden="true"
+                  style={{
+                    position: 'absolute',
+                    top: '18px',
+                    bottom: '22px',
+                    left: isAr ? 'auto' : '100%',
+                    right: isAr ? '100%' : 'auto',
+                    width: `calc(${((wide - rest) / rest) * 100}% - 18px)`,
+                    zIndex: 5,
+                    overflow: 'hidden',
+                    borderRadius: '10px',
+                    pointerEvents: 'none',
+                  }}
                 >
-                  <img src={card.src} alt="" />
+                  <img
+                    src={card.src}
+                    alt=""
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '62% 50%', display: 'block' }}
+                  />
                 </div>
               )}
             </article>

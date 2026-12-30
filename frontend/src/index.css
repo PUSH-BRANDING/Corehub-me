@@ -108,9 +108,9 @@ html[lang="ar"] .font-semibold {
     padding: 18px 18px 22px;
     background: var(--white);
     border-inline-start: 1px solid rgba(0, 0, 0, 0.15);
+    overflow: visible;
   }
   .brands-col:first-child { border-inline-start-color: transparent; }
-  .brands-col > :not(.brands-col__haze) { position: relative; z-index: 1; }
   .brands-col__haze {
     position: absolute;
     inset: 0;
@@ -119,25 +119,27 @@ html[lang="ar"] .font-semibold {
     pointer-events: none;
     background: linear-gradient(180deg, rgba(191, 27, 44, 0.08) 0%, #f3f3f3 55%, #ebebeb 100%);
   }
-  .brands-col__photo { aspect-ratio: 1 / 1.05; overflow: hidden; border-radius: 10px; background: var(--light); }
-  .brands-col__title { margin-top: 20px; transform-origin: 0 0; }
+  .brands-col__photo { position: relative; z-index: 1; aspect-ratio: 1 / 0.88; overflow: hidden; border-radius: 10px; background: var(--light); }
+  .brands-col__body { position: relative; z-index: 1; }
+  .brands-col__title { position: relative; z-index: 1; margin-top: 20px; transform-origin: 0 0; }
   [dir="rtl"] .brands-col__title { transform-origin: 100% 0; }
   .brands-spill {
     position: absolute;
     top: 18px;
     bottom: 22px;
     left: 100%;
-    z-index: 1;
+    z-index: 2;
     overflow: hidden;
     border-radius: 10px;
     pointer-events: none;
   }
   [dir="rtl"] .brands-spill { left: auto; right: 100%; }
-  .brands-spill img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
+  .brands-spill img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; display: block; }
   @media (min-width: 1024px) {
     .brands-section--live { overflow-x: clip; }
-    .brands-section--live .brands-stage { position: sticky; top: var(--brands-top, 76px); }
-    .brands-section--live .brands-col { will-change: transform; }
+    .brands-section--live .brands-stage { position: sticky; top: var(--brands-top, 72px); }
+    .brands-section--live .brands-col { will-change: transform; overflow: visible; }
+    .brands-section--live .brands-col__body { display: contents; }
   }
   @media (max-width: 1023px) {
     .brands-row {

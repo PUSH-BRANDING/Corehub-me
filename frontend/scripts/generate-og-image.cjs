@@ -9,6 +9,15 @@ const svg = (w, h, body) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg"
   const logo = svg(480, 140, `<rect width="480" height="140" fill="none"/><text x="0" y="100" font-family="Arial" font-size="64" font-weight="700" fill="#100D0D" letter-spacing="6">COREHUB</text>`)
   await sharp(logo).png().toFile(path.join(pub, 'logo.png'))
   await sharp(logo).webp().toFile(path.join(src, 'logo.webp'))
-  await sharp(svg(256, 256, `<rect width="256" height="256" fill="#100D0D"/><rect x="44" y="184" width="168" height="8" fill="#C6A477"/><text x="128" y="156" text-anchor="middle" font-family="Arial" font-size="56" font-weight="700" fill="#F5F1EB">COREHUB</text>`)).png().toFile(path.join(pub, 'favicon.png'))
+  const markBuf = await sharp(path.join(src, 'Logos/CoreHub Brandmark.png'))
+    .trim({ threshold: 0 })
+    .resize({ width: 240, height: 240, fit: 'inside' })
+    .toBuffer()
+  await sharp({
+    create: { width: 256, height: 256, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } },
+  })
+    .composite([{ input: markBuf, gravity: 'center' }])
+    .png()
+    .toFile(path.join(pub, 'favicon.png'))
   console.log('OG image, logo and favicon generated')
 })()

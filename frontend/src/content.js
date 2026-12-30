@@ -7,7 +7,7 @@ export const contact = {
 export const copy = {
   en: {
     seo: {
-      siteTitle: 'CoreHub ME | Brand Representation in the GCC & Middle East',
+      siteTitle: 'CoreHub ME',
       brandSuffix: 'CoreHub ME',
       homeDescription:
         'CoreHub ME connects international premium brands with architects, designers, developers and hospitality operators across Saudi Arabia, the UAE and the wider GCC.',
@@ -299,7 +299,7 @@ export const copy = {
   },
   ar: {
     seo: {
-      siteTitle: 'كورهاب الشرق الأوسط | تمثيل العلامات التجارية في الخليج والشرق الأوسط',
+      siteTitle: 'كورهاب الشرق الأوسط',
       brandSuffix: 'كورهاب الشرق الأوسط',
       homeDescription:
         'تربط كورهاب الشرق الأوسط العلامات التجارية العالمية الفاخرة بالمعماريين والمصممين والمطورين ومشغّلي الضيافة في المملكة العربية السعودية والإمارات ودول مجلس التعاون الخليجي.',
